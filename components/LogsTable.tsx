@@ -3,10 +3,10 @@
 import { useState, useEffect } from 'react';
 
 interface VoiceLog {
-  _id: string;
-  userId: string;
+  id: number;
+  user_id: string;
   username: string;
-  channelName: string;
+  channel_name: string;
   action: 'join' | 'leave';
   timestamp: string;
 }
@@ -148,17 +148,17 @@ export default function LogsTable() {
                 </tr>
               ) : (
                 logs.map((log) => (
-                  <tr key={log._id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                  <tr key={log.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
                         {log.username}
                       </div>
                       <div className="text-xs text-gray-500 dark:text-gray-400">
-                        {log.userId}
+                        {log.user_id}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100">
-                      {log.channelName}
+                      {log.channel_name}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {getActionBadge(log.action)}
